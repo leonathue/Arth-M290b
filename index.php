@@ -22,3 +22,14 @@ try {
     error_log($e->getMessage());
     exit('Verbindung fehlgeschlagen. Bitte Host, Datenbankname, Benutzer und Passwort pruefen.');
 }
+
+$tables = [
+    'category' => 'Kategorien',
+    'undercategory' => 'Unterkategorien',
+    'product' => 'Produkte',
+    'client' => 'Kunden',
+    'cart' => 'Warenkörbe',
+    'cart_item' => 'Warenkorb-Artikel',
+    'orders' => 'Bestellungen',
+    'order_item' => 'Bestell-Artikel',
+];
