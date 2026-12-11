@@ -1,0 +1,280 @@
+/* Farben und Schriftarten */
+
+:root {
+    --color-primary: #000000;
+    --color-secondary: #333333;
+    --color-background: #f5f5f5;
+    --color-white: #ffffff;
+    --color-border: #dddddd;
+    --color-hover: #eeeeee;
+
+    --font-primary: Arial, sans-serif;
+}
+
+
+/* Allgemeine Einstellungen */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: #000000;
+    line-height: 1.6;
+}
+
+
+/* Header */
+
+header {
+    background-color: var(--color-background);
+    padding: 30px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+header img {
+    width: 140px;
+    height: auto;
+    max-width: 100%;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    font-size: 14px;
+    color: var(--color-secondary);
+}
+
+
+/* Navigation */
+
+nav {
+    background-color: var(--color-background);
+    padding: 15px 5%;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a {
+    color: var(--color-primary);
+
+    font-size: 14px;
+    padding: 10px 15px;
+
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+nav a:hover {
+    background-color: var(--color-secondary);
+}
+
+
+/* Hauptbereich */
+
+main {
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto;
+}
+
+
+/* Tabellenbereiche */
+
+section {
+    background-color: var(--color-white);
+
+    padding: 30px;
+    margin-bottom: 30px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    overflow-x: auto;
+}
+
+section h2 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+
+/* Tabellen */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+-----------------------------------------------------------------------------------------------------
+
+thead {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+th {
+    padding: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: var(--color-hover);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/*  Buttons */
+
+button,
+.btn {
+    display: inline-block;
+
+    padding: 10px 18px;
+
+    background-color: var(--color-primary);
+    color: var(--color-white);
+
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: background-color 0.2s;
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--color-secondary);
+}
+
+button:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+
+/* --- Formulare für spätere Funktionen --- */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+
+    background-color: var(--color-white);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 1px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+
+/* --- Footer ----------------------------- */
+
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+
+    text-align: center;
+    padding: 25px;
+
+    font-size: 13px;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* --- Responsive Design ------------------ */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    header img {
+        width: 110px;
+    }
+
+    nav {
+        padding: 15px;
+        gap: 5px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    main {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    section h2 {
+        font-size: 20px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+}
