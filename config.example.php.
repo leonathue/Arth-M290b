@@ -3,8 +3,8 @@ return [
     'host' => 'localhost',
     'port' => 3306,
     'dbname' => 'angelina-hunziker_',
-    'user' => 'DEIN_BENUTZERNAME',
-    'pass' => 'DEIN_PASSWORT',
+    'user' => '',
+    'pass' => '',
     'charset' => 'utf8mb4'
 ];
 ?>
