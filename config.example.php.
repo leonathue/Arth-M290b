@@ -1,0 +1,10 @@
+<?php
+
+$host = 'localhost'; 
+$port = 3306;
+$dbname = 'angelina-hunziker_';
+$user = 'Arth';
+$pass = 'ZuhGDrqcq54hm&*8';
+$charset = 'utf8mb4';
+
+?>
