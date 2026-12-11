@@ -96,7 +96,7 @@ try {
 <body>
 
     <header>
-        <h1>Arth</h1>
+        <img src="arth_logo.svg" alt="Arth Logo">
         <p>Datenbankverwaltung</p>
     </header>
 
