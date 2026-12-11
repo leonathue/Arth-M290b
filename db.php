@@ -1,12 +1,13 @@
 <?php
 
-$host = 'localhost'; 
-$port = 3306;
-$dbname = 'angelina-hunziker_';
-$user = 'Arth';
-$pass = 'ZuhGDrqcq54hm&*8';
-$charset = 'utf8mb4';
+$config = require 'config.php';
 
+$host = $config['host'];
+$port = $config['port'];
+$dbname = $config['dbname'];
+$user = $config['user'];
+$pass = $config['pass'];
+$charset = $config['charset'];
 
 $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=$charset";
 
@@ -21,7 +22,7 @@ try {
 
 } catch (PDOException $e) {
     error_log($e->getMessage());
-    exit('Verbindung fehlgeschlagen.');
+    exit("Verbindung fehlgeschlagen.");
 }
 
 ?>
