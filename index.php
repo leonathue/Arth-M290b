@@ -88,14 +88,14 @@ try {
 
 <head>
     <meta charset="UTF-8">
-    <title>Meine Datenbank</title>
+    <title>Arth</title>
 </head>
 
 <body>
 
-    <h1>Meine Datenbank</h1>
+    <h1>Arth</h1>
 
-    <!-- 1. Kategorien -->
+    <!-- Kategorien -->
     <h2>Kategorien</h2>
 
     <?php foreach ($categories as $row): ?>
@@ -103,7 +103,7 @@ try {
     <?php endforeach; ?>
 
 
-    <!-- 2. Unterkategorien -->
+    <!-- Unterkategorien -->
     <h2>Unterkategorien</h2>
 
     <?php foreach ($undercategories as $row): ?>
@@ -111,7 +111,7 @@ try {
     <?php endforeach; ?>
 
 
-    <!-- 3. Produkte -->
+    <!-- Produkte -->
     <h2>Produkte</h2>
 
     <?php foreach ($products as $row): ?>
@@ -119,7 +119,7 @@ try {
     <?php endforeach; ?>
 
 
-    <!-- 4. Kunden -->
+    <!-- Kunden -->
     <h2>Kunden</h2>
 
     <?php foreach ($clients as $row): ?>
@@ -127,7 +127,7 @@ try {
     <?php endforeach; ?>
 
 
-    <!-- 5. Warenkörbe -->
+    <!-- Warenkörbe -->
     <h2>Warenkörbe</h2>
 
     <?php foreach ($carts as $row): ?>
@@ -135,7 +135,7 @@ try {
     <?php endforeach; ?>
 
 
-    <!-- 6. Warenkorb-Artikel -->
+    <!-- Warenkorb-Artikel -->
     <h2>Warenkorb-Artikel</h2>
 
     <?php foreach ($cartItems as $row): ?>
@@ -143,7 +143,7 @@ try {
     <?php endforeach; ?>
 
 
-    <!-- 7. Bestellungen -->
+    <!-- Bestellungen -->
     <h2>Bestellungen</h2>
 
     <?php foreach ($orders as $row): ?>
@@ -151,7 +151,7 @@ try {
     <?php endforeach; ?>
 
 
-    <!-- 8. Bestell-Artikel -->
+    <!-- Bestell-Artikel -->
     <h2>Bestell-Artikel</h2>
 
     <?php foreach ($orderItems as $row): ?>
