@@ -23,3 +23,5 @@ try {
     error_log($e->getMessage());
     exit('Verbindung fehlgeschlagen.');
 }
+
+?>
