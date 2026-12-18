@@ -121,7 +121,6 @@ table {
     text-align: left;
 }
 
------------------------------------------------------------------------------------------------------
 
 thead {
     background-color: var(--color-primary);
@@ -167,7 +166,6 @@ button,
     font-size: 14px;
 
     cursor: pointer;
-    text-decoration: none;
 
     transition: background-color 0.2s;
 }
@@ -175,106 +173,4 @@ button,
 button:hover,
 .btn:hover {
     background-color: var(--color-secondary);
-}
-
-button:focus-visible,
-.btn:focus-visible {
-    outline: 2px solid var(--color-secondary);
-    outline-offset: 3px;
-}
-
-
-/* --- Formulare für spätere Funktionen --- */
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 12px;
-
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-
-    font-family: var(--font-primary);
-    font-size: 14px;
-
-    background-color: var(--color-white);
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    outline: 2px solid var(--color-secondary);
-    outline-offset: 1px;
-}
-
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-}
-
-
-/* --- Footer ----------------------------- */
-
-footer {
-    background-color: var(--color-primary);
-    color: var(--color-white);
-
-    text-align: center;
-    padding: 25px;
-
-    font-size: 13px;
-}
-
-footer p {
-    margin: 0;
-}
-
-
-/* --- Responsive Design ------------------ */
-
-@media (max-width: 768px) {
-
-    header {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px;
-    }
-
-    header img {
-        width: 110px;
-    }
-
-    nav {
-        padding: 15px;
-        gap: 5px;
-    }
-
-    nav a {
-        font-size: 13px;
-        padding: 8px 10px;
-    }
-
-    main {
-        width: 95%;
-        margin: 20px auto;
-    }
-
-    section {
-        padding: 20px;
-    }
-
-    section h2 {
-        font-size: 20px;
-    }
-
-    table {
-        font-size: 12px;
-    }
-
-    th,
-    td {
-        padding: 10px;
-    }
 }
