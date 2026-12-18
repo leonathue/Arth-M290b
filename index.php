@@ -80,8 +80,24 @@ try {
     error_log($e->getMessage());
     exit("Abfrage der Bestell-Artikel fehlgeschlagen.");
 }
-?>
 
+// HTML-Ausgaben absichern
+function e($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
+
+// Links für Bearbeiten und Löschen erstellen
+function actions($table, $id) {
+    $params = http_build_query([
+        'table' => $table,
+        'id' => $id
+    ]);
+
+    return
+        '<a href="update.php?' . e($params) . '">Bearbeiten</a> ' .
+        '<a href="delete.php?' . e($params) . '">Löschen</a>';
+}
+?>
 
 <!DOCTYPE html>
 <html lang="de">
@@ -118,19 +134,25 @@ try {
         <section id="kategorien">
             <h2>Kategorien</h2>
 
+            <a href="insert.php?table=category" class="btn">
+                Neue Kategorie erfassen
+            </a>
+
             <table>
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>Name</th>
+                        <th>Aktionen</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <?php foreach ($categories as $row): ?>
                         <tr>
-                            <td><?= htmlspecialchars($row['id']) ?></td>
-                            <td><?= htmlspecialchars($row['name']) ?></td>
+                            <td><?= e($row['id']) ?></td>
+                            <td><?= e($row['name']) ?></td>
+                            <td><?= actions('category', $row['id']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -142,21 +164,27 @@ try {
         <section id="unterkategorien">
             <h2>Unterkategorien</h2>
 
+            <a href="insert.php?table=undercategory" class="btn">
+                Neue Unterkategorie erfassen
+            </a>
+
             <table>
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>Name</th>
                         <th>Kategorie-ID</th>
+                        <th>Aktionen</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <?php foreach ($undercategories as $row): ?>
                         <tr>
-                            <td><?= htmlspecialchars($row['id']) ?></td>
-                            <td><?= htmlspecialchars($row['name']) ?></td>
-                            <td><?= htmlspecialchars($row['category_id']) ?></td>
+                            <td><?= e($row['id']) ?></td>
+                            <td><?= e($row['name']) ?></td>
+                            <td><?= e($row['category_id']) ?></td>
+                            <td><?= actions('undercategory', $row['id']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -168,6 +196,10 @@ try {
         <section id="produkte">
             <h2>Produkte</h2>
 
+            <a href="insert.php?table=product" class="btn">
+                Neues Produkt erfassen
+            </a>
+
             <table>
                 <thead>
                     <tr>
@@ -177,18 +209,20 @@ try {
                         <th>Preis</th>
                         <th>Lagerbestand</th>
                         <th>Bild</th>
+                        <th>Aktionen</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <?php foreach ($products as $row): ?>
                         <tr>
-                            <td><?= htmlspecialchars($row['id']) ?></td>
-                            <td><?= htmlspecialchars($row['name']) ?></td>
-                            <td><?= htmlspecialchars($row['undercategory_id']) ?></td>
-                            <td>CHF <?= htmlspecialchars($row['price']) ?></td>
-                            <td><?= htmlspecialchars($row['stock']) ?></td>
-                            <td><?= htmlspecialchars($row['image']) ?></td>
+                            <td><?= e($row['id']) ?></td>
+                            <td><?= e($row['name']) ?></td>
+                            <td><?= e($row['undercategory_id']) ?></td>
+                            <td>CHF <?= e($row['price']) ?></td>
+                            <td><?= e($row['stock']) ?></td>
+                            <td><?= e($row['image']) ?></td>
+                            <td><?= actions('product', $row['id']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -199,6 +233,10 @@ try {
         <!-- Kunden -->
         <section id="kunden">
             <h2>Kunden</h2>
+
+            <a href="insert.php?table=client" class="btn">
+                Neuen Kunden erfassen
+            </a>
 
             <table>
                 <thead>
@@ -212,21 +250,23 @@ try {
                         <th>Hausnummer</th>
                         <th>PLZ</th>
                         <th>Ort</th>
+                        <th>Aktionen</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <?php foreach ($clients as $row): ?>
                         <tr>
-                            <td><?= htmlspecialchars($row['id']) ?></td>
-                            <td><?= htmlspecialchars($row['prename']) ?></td>
-                            <td><?= htmlspecialchars($row['lastname']) ?></td>
-                            <td><?= htmlspecialchars($row['email']) ?></td>
-                            <td><?= htmlspecialchars($row['phone_number'] ?? '') ?></td>
-                            <td><?= htmlspecialchars($row['street']) ?></td>
-                            <td><?= htmlspecialchars($row['house_number']) ?></td>
-                            <td><?= htmlspecialchars($row['postal_code']) ?></td>
-                            <td><?= htmlspecialchars($row['city']) ?></td>
+                            <td><?= e($row['id']) ?></td>
+                            <td><?= e($row['prename']) ?></td>
+                            <td><?= e($row['lastname']) ?></td>
+                            <td><?= e($row['email']) ?></td>
+                            <td><?= e($row['phone_number'] ?? '') ?></td>
+                            <td><?= e($row['street']) ?></td>
+                            <td><?= e($row['house_number']) ?></td>
+                            <td><?= e($row['postal_code']) ?></td>
+                            <td><?= e($row['city']) ?></td>
+                            <td><?= actions('client', $row['id']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -238,19 +278,25 @@ try {
         <section id="warenkoerbe">
             <h2>Warenkörbe</h2>
 
+            <a href="insert.php?table=cart" class="btn">
+                Neuen Warenkorb erfassen
+            </a>
+
             <table>
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>Kunden-ID</th>
+                        <th>Aktionen</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <?php foreach ($carts as $row): ?>
                         <tr>
-                            <td><?= htmlspecialchars($row['id']) ?></td>
-                            <td><?= htmlspecialchars($row['client_id']) ?></td>
+                            <td><?= e($row['id']) ?></td>
+                            <td><?= e($row['client_id']) ?></td>
+                            <td><?= actions('cart', $row['id']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -262,6 +308,10 @@ try {
         <section id="warenkorb-artikel">
             <h2>Warenkorb-Artikel</h2>
 
+            <a href="insert.php?table=cart_item" class="btn">
+                Neuen Warenkorb-Artikel erfassen
+            </a>
+
             <table>
                 <thead>
                     <tr>
@@ -269,16 +319,18 @@ try {
                         <th>Warenkorb-ID</th>
                         <th>Produkt-ID</th>
                         <th>Menge</th>
+                        <th>Aktionen</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <?php foreach ($cartItems as $row): ?>
                         <tr>
-                            <td><?= htmlspecialchars($row['id']) ?></td>
-                            <td><?= htmlspecialchars($row['cart_id']) ?></td>
-                            <td><?= htmlspecialchars($row['product_id']) ?></td>
-                            <td><?= htmlspecialchars($row['quantity']) ?></td>
+                            <td><?= e($row['id']) ?></td>
+                            <td><?= e($row['cart_id']) ?></td>
+                            <td><?= e($row['product_id']) ?></td>
+                            <td><?= e($row['quantity']) ?></td>
+                            <td><?= actions('cart_item', $row['id']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -290,6 +342,10 @@ try {
         <section id="bestellungen">
             <h2>Bestellungen</h2>
 
+            <a href="insert.php?table=orders" class="btn">
+                Neue Bestellung erfassen
+            </a>
+
             <table>
                 <thead>
                     <tr>
@@ -298,17 +354,19 @@ try {
                         <th>AI-Label</th>
                         <th>Datum</th>
                         <th>Status</th>
+                        <th>Aktionen</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <?php foreach ($orders as $row): ?>
                         <tr>
-                            <td><?= htmlspecialchars($row['id']) ?></td>
-                            <td><?= htmlspecialchars($row['client_id']) ?></td>
+                            <td><?= e($row['id']) ?></td>
+                            <td><?= e($row['client_id']) ?></td>
                             <td><?= $row['ai_label'] ? 'Ja' : 'Nein' ?></td>
-                            <td><?= htmlspecialchars($row['date']) ?></td>
-                            <td><?= htmlspecialchars($row['status']) ?></td>
+                            <td><?= e($row['date']) ?></td>
+                            <td><?= e($row['status']) ?></td>
+                            <td><?= actions('orders', $row['id']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -320,6 +378,10 @@ try {
         <section id="bestell-artikel">
             <h2>Bestell-Artikel</h2>
 
+            <a href="insert.php?table=order_item" class="btn">
+                Neuen Bestell-Artikel erfassen
+            </a>
+
             <table>
                 <thead>
                     <tr>
@@ -327,16 +389,18 @@ try {
                         <th>Bestell-ID</th>
                         <th>Produkt-ID</th>
                         <th>Menge</th>
+                        <th>Aktionen</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <?php foreach ($orderItems as $row): ?>
                         <tr>
-                            <td><?= htmlspecialchars($row['id']) ?></td>
-                            <td><?= htmlspecialchars($row['order_id']) ?></td>
-                            <td><?= htmlspecialchars($row['product_id']) ?></td>
-                            <td><?= htmlspecialchars($row['quantity']) ?></td>
+                            <td><?= e($row['id']) ?></td>
+                            <td><?= e($row['order_id']) ?></td>
+                            <td><?= e($row['product_id']) ?></td>
+                            <td><?= e($row['quantity']) ?></td>
+                            <td><?= actions('order_item', $row['id']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
