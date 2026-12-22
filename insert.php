@@ -386,7 +386,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <section>
 
-            <h3>Neuen Eintrag erfassen</h3>
+            <h1>Neuen Eintrag erfassen</h1>
 
             <!-- Tabelle auswählen -->
             <form action="insert.php" method="GET">
@@ -525,7 +525,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </form>
 
             <p>
-                <a href="index.php">Zurück zur Übersicht</a>
+                <a href="index.php">Abbrechen</a>
             </p>
 
         </section>
