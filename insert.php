@@ -126,7 +126,7 @@ $tables = [
 
 ];
 
-// HTML Ausgabe
+// HTML-Ausgabe absichern
 function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
@@ -195,7 +195,7 @@ try {
     exit('Auswahlmöglichkeiten konnten nicht geladen werden.');
 }
 
-// Formular abgeschicken
+// Formular abschicken
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!hash_equals(
@@ -343,16 +343,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-
 ?>
 
-
-
-
-
-
-
-    
 <!DOCTYPE html>
 <html lang="de">
 
@@ -389,32 +381,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h1>Neuen Eintrag erfassen</h1>
 
             <!-- Tabelle auswählen -->
-            <form action="insert.php" method="GET">
+            <form action="insert.php" method="GET" class="table-select-form">
 
-                <label for="table">Tabelle auswählen:</label>
+                <div class="form-group">
 
-                <select id="table" name="table">
+                    <label for="table">Tabelle auswählen:</label>
 
-                    <?php foreach ($tables as $key => $info): ?>
+                    <select id="table" name="table">
 
-                        <option value="<?= e($key) ?>"
-                            <?= $table === $key ? 'selected' : '' ?>>
+                        <?php foreach ($tables as $key => $info): ?>
 
-                            <?= e($info['title']) ?>
+                            <option
+                                value="<?= e($key) ?>"
+                                <?= $table === $key ? 'selected' : '' ?>
+                            >
+                                <?= e($info['title']) ?>
+                            </option>
 
-                        </option>
+                        <?php endforeach; ?>
 
-                    <?php endforeach; ?>
+                    </select>
 
-                </select>
+                </div>
 
-                <button type="submit">Auswählen</button>
+                <div class="form-actions">
+                    <button type="submit">Auswählen</button>
+                </div>
 
             </form>
 
             <h2><?= e($tables[$table]['title']) ?> erfassen</h2>
 
-            
             <!-- Fehlermeldung -->
             <?php if ($error !== ''): ?>
 
@@ -422,9 +419,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php endif; ?>
 
-          
             <!-- INSERT-Formular -->
-            <form action="insert.php?table=<?= e($table) ?>" method="POST">
+            <form
+                action="insert.php?table=<?= e($table) ?>"
+                method="POST"
+                class="insert-form"
+            >
 
                 <input
                     type="hidden"
@@ -457,10 +457,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         <?= ($values[$fieldName] ?? '') == $option['id']
                                             ? 'selected' : '' ?>
                                     >
-
                                         <?= e($option['name']) ?>
                                         (ID: <?= e($option['id']) ?>)
-
                                     </option>
 
                                 <?php endforeach; ?>
@@ -475,15 +473,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 required
                             >
 
-                                <option value="0"
+                                <option
+                                    value="0"
                                     <?= ($values[$fieldName] ?? '0') === '0'
-                                        ? 'selected' : '' ?>>
+                                        ? 'selected' : '' ?>
+                                >
                                     Nein
                                 </option>
 
-                                <option value="1"
+                                <option
+                                    value="1"
                                     <?= ($values[$fieldName] ?? '') === '1'
-                                        ? 'selected' : '' ?>>
+                                        ? 'selected' : '' ?>
+                                >
                                     Ja
                                 </option>
 
@@ -520,13 +522,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <?php endforeach; ?>
 
-                <button type="submit">Eintrag speichern</button>
+                <div class="form-actions">
+
+                    <button type="submit">
+                        Eintrag speichern
+                    </button>
+
+                    <a href="index.php#<?= e($tables[$table]['anchor']) ?>"
+                       class="btn-cancel">
+                        Abbrechen
+                    </a>
+
+                </div>
 
             </form>
-
-            <p>
-                <a href="index.php">Abbrechen</a>
-            </p>
 
         </section>
 
