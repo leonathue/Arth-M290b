@@ -1,12 +1,12 @@
 /* Farben und Schriftarten */
 
 :root {
-    --color-primary: rgb(38, 40, 35);
-    --color-secondary: rgb(220, 221, 214);
-    --color-background: rgb(245, 224, 239);
-    --color-white: rgb(255, 255, 255);
-    --color-border: rgb(166, 169, 159);
-    --color-hover: rgb(166, 169, 159);
+    --color-primary: #272923;
+    --color-secondary: #666960;
+    --color-background: #f5f4ef;
+    --color-white: #ffffff;
+    --color-border: #a3a599;
+    --color-hover: #a3a599;
 
     --font-primary: Helvetica, Arial, sans-serif;
 }
