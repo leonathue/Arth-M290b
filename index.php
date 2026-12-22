@@ -94,8 +94,12 @@ function actions($table, $id) {
     ]);
 
     return
-        '<a href="update.php?' . e($params) . '">Bearbeiten</a> ' .
-        '<a href="delete.php?' . e($params) . '">Löschen</a>';
+        '<a href="update.php?' . e($params) . '" class="icon-btn" aria-label="Bearbeiten" title="Bearbeiten">
+            <img src="images/stift.svg" alt="">
+        </a>' .
+        '<a href="delete.php?' . e($params) . '" class="icon-btn" aria-label="Löschen" title="Löschen">
+            <img src="images/eimer.svg" alt="">
+        </a>';
 }
 ?>
 
@@ -134,8 +138,11 @@ function actions($table, $id) {
         <section id="kategorien">
             <h2>Kategorien</h2>
 
-            <a href="insert.php?table=category" class="btn">
-                Neue Kategorie erfassen
+            <a href="insert.php?table=category"
+               class="icon-btn add"
+               aria-label="Neue Kategorie erfassen"
+               title="Neue Kategorie erfassen">
+                <img src="images/plus.svg" alt="">
             </a>
 
             <table>
@@ -164,8 +171,11 @@ function actions($table, $id) {
         <section id="unterkategorien">
             <h2>Unterkategorien</h2>
 
-            <a href="insert.php?table=undercategory" class="btn">
-                Neue Unterkategorie erfassen
+            <a href="insert.php?table=undercategory"
+               class="icon-btn add"
+               aria-label="Neue Unterkategorie erfassen"
+               title="Neue Unterkategorie erfassen">
+                <img src="images/plus.svg" alt="">
             </a>
 
             <table>
@@ -196,8 +206,11 @@ function actions($table, $id) {
         <section id="produkte">
             <h2>Produkte</h2>
 
-            <a href="insert.php?table=product" class="btn">
-                Neues Produkt erfassen
+            <a href="insert.php?table=product"
+               class="icon-btn add"
+               aria-label="Neues Produkt erfassen"
+               title="Neues Produkt erfassen">
+                <img src="images/plus.svg" alt="">
             </a>
 
             <table>
@@ -234,8 +247,11 @@ function actions($table, $id) {
         <section id="kunden">
             <h2>Kunden</h2>
 
-            <a href="insert.php?table=client" class="btn">
-                Neuen Kunden erfassen
+            <a href="insert.php?table=client"
+               class="icon-btn add"
+               aria-label="Neuen Kunden erfassen"
+               title="Neuen Kunden erfassen">
+                <img src="images/plus.svg" alt="">
             </a>
 
             <table>
@@ -278,8 +294,11 @@ function actions($table, $id) {
         <section id="warenkoerbe">
             <h2>Warenkörbe</h2>
 
-            <a href="insert.php?table=cart" class="btn">
-                Neuen Warenkorb erfassen
+            <a href="insert.php?table=cart"
+               class="icon-btn add"
+               aria-label="Neuen Warenkorb erfassen"
+               title="Neuen Warenkorb erfassen">
+                <img src="images/plus.svg" alt="">
             </a>
 
             <table>
@@ -308,8 +327,11 @@ function actions($table, $id) {
         <section id="warenkorb-artikel">
             <h2>Warenkorb-Artikel</h2>
 
-            <a href="insert.php?table=cart_item" class="btn">
-                Neuen Warenkorb-Artikel erfassen
+            <a href="insert.php?table=cart_item"
+               class="icon-btn add"
+               aria-label="Neuen Warenkorb-Artikel erfassen"
+               title="Neuen Warenkorb-Artikel erfassen">
+                <img src="images/plus.svg" alt="">
             </a>
 
             <table>
@@ -342,8 +364,11 @@ function actions($table, $id) {
         <section id="bestellungen">
             <h2>Bestellungen</h2>
 
-            <a href="insert.php?table=orders" class="btn">
-                Neue Bestellung erfassen
+            <a href="insert.php?table=orders"
+               class="icon-btn add"
+               aria-label="Neue Bestellung erfassen"
+               title="Neue Bestellung erfassen">
+                <img src="images/plus.svg" alt="">
             </a>
 
             <table>
@@ -378,8 +403,11 @@ function actions($table, $id) {
         <section id="bestell-artikel">
             <h2>Bestell-Artikel</h2>
 
-            <a href="insert.php?table=order_item" class="btn">
-                Neuen Bestell-Artikel erfassen
+            <a href="insert.php?table=order_item"
+               class="icon-btn add"
+               aria-label="Neuen Bestell-Artikel erfassen"
+               title="Neuen Bestell-Artikel erfassen">
+                <img src="images/plus.svg" alt="">
             </a>
 
             <table>
