@@ -126,7 +126,7 @@ $tables = [
 
 ];
 
-// HTML-Ausgabe
+// HTML Ausgabe
 function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
@@ -346,6 +346,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 ?>
 
+
+
+
+
+
+
+    
 <!DOCTYPE html>
 <html lang="de">
 
@@ -379,7 +386,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <section>
 
-            <h2>Neuen Eintrag erfassen</h2>
+            <h3>Neuen Eintrag erfassen</h3>
 
             <!-- Tabelle auswählen -->
             <form action="insert.php" method="GET">
