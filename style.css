@@ -174,3 +174,51 @@ button:hover,
 .btn:hover {
     background-color: var(--color-secondary);
 }
+
+
+/* Icon-Buttons */
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    margin: 3px;
+
+    background-color: none;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.icon-btn img {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+
+/* Insert-Button */
+
+.icon-btn.add {
+    background-color: var(--color-secondary);
+}
+
+.icon-btn.add:hover {
+    background-color: var(--color-white);
+}
+
+
+/* Bearbeiten und Löschen */
+
+.icon-btn:not(.add):hover {
+    background-color: var(--color-hover);
+}
+
+.icon-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
