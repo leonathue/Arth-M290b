@@ -821,7 +821,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 </div>
 
-                <div class="form-actions">
+                <!-- Button erscheint erst bei einer Änderung -->
+                <div
+                    class="form-actions"
+                    id="table-select-actions"
+                    hidden
+                >
                     <button type="submit">
                         Auswählen
                     </button>
@@ -866,14 +871,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         <?php if ($field['type'] === 'select'): ?>
 
-                            <!-- Suchfeld -->
-                            <input
-                                type="search"
-                                class="select-search"
-                                data-target="<?= e($fieldName) ?>"
-                                placeholder="Nach Name oder ID suchen"
-                                aria-label="<?= e($field['label']) ?> suchen"
-                            >
+                            <!-- Suchfeld ausser bei Kategorie -->
+                            <?php if ($fieldName !== 'category_id'): ?>
+
+                                <input
+                                    type="search"
+                                    class="select-search"
+                                    data-target="<?= e($fieldName) ?>"
+                                    placeholder="Nach Name oder ID suchen"
+                                    aria-label="<?= e($field['label']) ?> suchen"
+                                >
+
+                            <?php endif; ?>
 
                             <!-- Auswahlliste -->
                             <select
@@ -1084,48 +1093,102 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             const originalOptions = Array.from(select.options).map(option => ({
                 value: option.value,
                 text: option.textContent.trim(),
-                search: option.dataset.search || option.textContent,
-                selected: option.selected
+                search: option.dataset.search || option.textContent.trim()
             }));
 
+            // Aktuelle Auswahl speichern
+            let selectedValue = select.value;
+
+            // Auswahländerungen merken
+            select.addEventListener('change', function () {
+                selectedValue = select.value;
+            });
+
+            // Suchfunktion
             searchInput.addEventListener('input', function () {
 
                 const searchValue = this.value
                     .trim()
                     .toLocaleLowerCase('de');
 
-                const currentValue = select.value;
-
-                // Auswahlliste neu aufbauen
+                // Auswahlliste leeren
                 select.replaceChildren();
 
-                originalOptions.forEach(optionData => {
+                // Passende Einträge suchen
+                const matchingOptions = originalOptions.filter(optionData => {
+
+                    if (optionData.value === '') {
+                        return false;
+                    }
 
                     const searchText = optionData.search
                         .toLocaleLowerCase('de');
 
-                    if (
-                        optionData.value === '' ||
-                        searchText.includes(searchValue) ||
-                        optionData.value === currentValue
-                    ) {
-
-                        const option = document.createElement('option');
-
-                        option.value = optionData.value;
-                        option.textContent = optionData.text;
-
-                        if (optionData.value === currentValue) {
-                            option.selected = true;
-                        }
-
-                        select.appendChild(option);
-                    }
+                    return searchText.includes(searchValue);
                 });
+
+                // Platzhalter erstellen
+                const placeholder = document.createElement('option');
+                placeholder.value = '';
+                placeholder.textContent = 'Bitte auswählen';
+
+                select.appendChild(placeholder);
+
+                // Passende Einträge hinzufügen
+                matchingOptions.forEach(optionData => {
+
+                    const option = document.createElement('option');
+
+                    option.value = optionData.value;
+                    option.textContent = optionData.text;
+
+                    select.appendChild(option);
+                });
+
+                // Bisherige Auswahl nur behalten,
+                // wenn sie weiterhin in der Liste vorhanden ist
+                const selectionExists = matchingOptions.some(
+                    optionData => optionData.value === selectedValue
+                );
+
+                if (selectionExists) {
+                    select.value = selectedValue;
+                } else {
+                    select.value = '';
+                    selectedValue = '';
+                }
+
+                // Meldung, wenn keine Treffer vorhanden sind
+                if (matchingOptions.length === 0) {
+
+                    const noResult = document.createElement('option');
+
+                    noResult.value = '';
+                    noResult.textContent = 'Keine Treffer gefunden';
+                    noResult.disabled = true;
+
+                    select.appendChild(noResult);
+                }
 
             });
 
         });
+    </script>
+
+    <!-- Auswählen-Button nur bei Tabellenwechsel anzeigen -->
+    <script>
+        const tableSelect = document.getElementById('table');
+        const selectActions = document.getElementById('table-select-actions');
+
+        const originalTable = tableSelect.value;
+
+        function updateSelectButton() {
+            selectActions.hidden = tableSelect.value === originalTable;
+        }
+
+        tableSelect.addEventListener('change', updateSelectButton);
+
+        updateSelectButton();
     </script>
 
 </body>
