@@ -142,7 +142,7 @@ function actions($table, $id) {
                class="icon-btn add"
                aria-label="Neue Kategorie erfassen"
                title="Neue Kategorie erfassen">
-                <img src="images/plus.svg" alt="">
+                +
             </a>
 
             <table>
@@ -175,7 +175,7 @@ function actions($table, $id) {
                class="icon-btn add"
                aria-label="Neue Unterkategorie erfassen"
                title="Neue Unterkategorie erfassen">
-                <img src="images/plus.svg" alt="">
+                +
             </a>
 
             <table>
@@ -210,7 +210,7 @@ function actions($table, $id) {
                class="icon-btn add"
                aria-label="Neues Produkt erfassen"
                title="Neues Produkt erfassen">
-                <img src="images/plus.svg" alt="">
+                +
             </a>
 
             <table>
@@ -251,7 +251,7 @@ function actions($table, $id) {
                class="icon-btn add"
                aria-label="Neuen Kunden erfassen"
                title="Neuen Kunden erfassen">
-                <img src="images/plus.svg" alt="">
+                +
             </a>
 
             <table>
@@ -298,7 +298,7 @@ function actions($table, $id) {
                class="icon-btn add"
                aria-label="Neuen Warenkorb erfassen"
                title="Neuen Warenkorb erfassen">
-                <img src="images/plus.svg" alt="">
+                +
             </a>
 
             <table>
@@ -331,7 +331,7 @@ function actions($table, $id) {
                class="icon-btn add"
                aria-label="Neuen Warenkorb-Artikel erfassen"
                title="Neuen Warenkorb-Artikel erfassen">
-                <img src="images/plus.svg" alt="">
+                +
             </a>
 
             <table>
@@ -368,7 +368,7 @@ function actions($table, $id) {
                class="icon-btn add"
                aria-label="Neue Bestellung erfassen"
                title="Neue Bestellung erfassen">
-                <img src="images/plus.svg" alt="">
+                +
             </a>
 
             <table>
@@ -407,7 +407,7 @@ function actions($table, $id) {
                class="icon-btn add"
                aria-label="Neuen Bestell-Artikel erfassen"
                title="Neuen Bestell-Artikel erfassen">
-                <img src="images/plus.svg" alt="">
+                +
             </a>
 
             <table>
