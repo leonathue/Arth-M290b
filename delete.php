@@ -1,5 +1,47 @@
 <?php
 require 'db.php';
+
+// Erlaubte Tabellen und ihre Anker
+$tables = [
+    'category' => 'kategorien',
+    'undercategory' => 'unterkategorien',
+    'product' => 'produkte',
+    'client' => 'kunden',
+    'cart' => 'warenkoerbe',
+    'cart_item' => 'warenkorb-artikel',
+    'orders' => 'bestellungen',
+    'order_item' => 'bestell-artikel'
+];
+
+// Tabelle und ID aus der URL lesen
+$table = $_GET['table'] ?? '';
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+// Prüfen, ob Tabelle und ID gültig sind
+if (!isset($tables[$table]) || !$id || $id < 1) {
+    exit("Ungültiger Eintrag.");
+}
+
+// HTML-Ausgaben absichern
+function e($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
+
+// Eintrag nur nach Bestätigung löschen
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    try {
+        $stmt = $pdo->prepare("DELETE FROM `$table` WHERE id = :id");
+        $stmt->execute(['id' => $id]);
+
+        header("Location: index.php#" . $tables[$table]);
+        exit;
+
+    } catch (PDOException $e) {
+        error_log($e->getMessage());
+        $error = "Der Eintrag konnte nicht gelöscht werden. Möglicherweise wird er noch in einer anderen Tabelle verwendet.";
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -33,19 +75,34 @@ require 'db.php';
 
     <main>
 
-        <section>
-            <h2>Eintrag löschen/h2>
+    <section>
+        <h2>Eintrag löschen</h2>
+
+        <p>Möchtest du diesen Eintrag wirklich löschen?</p>
+
+        <?php if (isset($error)): ?>
+            <p class="error"><?= e($error) ?></p>
+        <?php endif; ?>
+
+        <form method="post"
+              action="delete.php?<?= e(http_build_query(['table' => $table, 'id' => $id])) ?>">
+
+            <button type="submit" class="btn-delete">
+                Eintrag löschen
+            </button>
 
             <a
-                href="index.php#<?= e($tables[$table]['anchor']) ?>"
+                href="index.php#<?= e($tables[$table]) ?>"
                 class="btn-cancel"
             >
                 Abbrechen
             </a>
-        </section>
 
-    </main>
+        </form>
 
+    </section>
+
+</main>
     <footer>
         <p>Arth | Datenbankverwaltung</p>
         <p>LBV M290</p>
