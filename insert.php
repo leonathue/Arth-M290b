@@ -1076,6 +1076,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <footer>
         <p>Arth | Datenbankverwaltung</p>
+        <p>LBV M290</p>
+        <p>Leona Thürig | Angelina Hunziker | Julie Grimm</p>
     </footer>
 
     <!-- Suchfunktion für Auswahlfelder -->
