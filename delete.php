@@ -1,6 +1,5 @@
 <?php
 require 'db.php';
-
 ?>
 
 <!DOCTYPE html>
@@ -21,7 +20,29 @@ require 'db.php';
         <p>Datenbankverwaltung</p>
     </header>
 
+    <nav>
+        <a href="index.php#kategorien">Kategorien</a>
+        <a href="index.php#unterkategorien">Unterkategorien</a>
+        <a href="index.php#produkte">Produkte</a>
+        <a href="index.php#kunden">Kunden</a>
+        <a href="index.php#warenkoerbe">Warenkörbe</a>
+        <a href="index.php#warenkorb-artikel">Warenkorb-Artikel</a>
+        <a href="index.php#bestellungen">Bestellungen</a>
+        <a href="index.php#bestell-artikel">Bestell-Artikel</a>
+    </nav>
+
     <main>
+
+        <section>
+            <h2>Eintrag löschen/h2>
+
+            <a
+                href="index.php#<?= e($tables[$table]['anchor']) ?>"
+                class="btn-cancel"
+            >
+                Abbrechen
+            </a>
+        </section>
 
     </main>
 
